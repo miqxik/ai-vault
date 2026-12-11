@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Vault — Discover AI Tools</title>
+<meta name="description" content="Discover the best AI tools for creativity, productivity, coding and more.">
+<style>
+:root {
+  --bg:#09090f;
+  --panel:#12121d;
+  --panel2:#191927;
+  --text:#f6f5ff;
+  --muted:#9998ad;
+  --purple:#9875ff;
+  --border:#29283b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{
+  height:76px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 7%;position:sticky;top:0;
+  background:#09090fee;backdrop-filter:blur(15px);z-index:10;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px}
+nav a:hover{color:white}
+.header-btn,.primary{
+  background:var(--purple);color:white;border:0;
+  padding:12px 19px;border-radius:10px;font-weight:700;
+}
+.hero{
+  text-align:center;padding:100px 20px 65px;
+  background:radial-gradient(ellipse at 50% 0%,#30205266,transparent 65%);
+}
+.tag{
+  display:inline-block;border:1px solid #55418b;
+  color:#c7b5ff;background:#211735;padding:8px 14px;
+  border-radius:30px;font-size:12px;margin-bottom:25px;
+}
+h1{font-size:clamp(42px,7vw,76px);letter-spacing:-4px;line-height:1.05}
+h1 span{color:var(--purple)}
+.hero p{color:var(--muted);margin:22px auto 30px;max-width:570px;line-height:1.7}
+.search{
+  max-width:620px;margin:auto;display:flex;gap:10px;
+  background:var(--panel);padding:9px;border:1px solid var(--border);
+  border-radius:14px;
+}
+.search input{
+  flex:1;min-width:0;background:transparent;border:0;
+  outline:none;color:white;padding:10px;
+}
+.search button{padding:12px 20px}
+.stats{display:flex;justify-content:center;gap:45px;margin-top:35px}
+.stat strong{display:block;font-size:23px}
+.stat small{color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:45px 25px 90px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;margin-bottom:25px;
+}
+h2{font-size:27px;letter-spacing:-1px}
+.section-head p{color:var(--muted);font-size:13px;margin-top:7px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.category{
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--muted);padding:10px 15px;border-radius:9px;
+}
+.category.active,.category:hover{
+  color:white;background:#29203e;border-color:var(--purple);
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.tool-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:22px;transition:.2s;
+}
+.tool-card:hover{transform:translateY(-4px);border-color:#8060db}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.tool-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel2);
+    overflow: hidden;
+}
+
+.tool-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+}
+.favorite{
+  background:transparent;border:0;color:#888;font-size:23px;
+}
+.favorite.selected{color:#ff6b9b}
+.tool-card h3{margin:18px 0 8px;font-size:19px}
+.tool-card p{
+  color:var(--muted);font-size:13px;line-height:1.6;
+  min-height:42px;
+}
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:20px;gap:8px;
+}
+.pill{
+  color:#c2b0ff;background:#28203d;padding:6px 9px;
+  border-radius:6px;font-size:11px;
+}
+.price{font-size:12px;color:var(--muted)}
+.visit{
+  border:1px solid var(--border);background:var(--panel2);
+  color:white;padding:9px 13px;border-radius:8px;font-size:12px;
+}
+.visit:hover{background:var(--purple)}
+.empty{
+  text-align:center;color:var(--muted);padding:60px 10px;
+  grid-column:1/-1;
+}
+.submit-section{
+  margin-top:90px;padding:45px;background:var(--panel);
+  border:1px solid var(--border);border-radius:20px;
+  text-align:center;
+}
+.submit-section p{color:var(--muted);margin:12px 0 22px}
+footer{
+  border-top:1px solid var(--border);padding:35px 7%;
+  display:flex;justify-content:space-between;gap:15px;
+  color:var(--muted);font-size:13px;
+}
+.modal{
+  position:fixed;inset:0;background:#000b;z-index:20;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-content{
+  width:100%;max-width:470px;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;padding:27px;
+}
+.modal-content h2{margin-bottom:20px}
+.modal-content label{display:block;margin:14px 0 7px;font-size:13px}
+.modal-content input,.modal-content textarea,.modal-content select{
+  width:100%;padding:12px;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;color:white;
+}
+.modal-content textarea{min-height:90px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions button{flex:1}
+.secondary{
+  background:var(--panel2);border:1px solid var(--border);
+  color:white;padding:12px;border-radius:9px;
+}
+.close{
+  float:right;background:transparent;border:0;
+  color:white;font-size:22px;
+}
+.notice{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  header{padding:0 18px}
+  nav{display:none}
+  .hero{padding-top:75px}
+  h1{letter-spacing:-2px}
+  .stats{gap:20px}
+  .grid{grid-template-columns:1fr}
+  main{padding-left:17px;padding-right:17px}
+  .submit-section{padding:30px 18px}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">AI<span>VAULT</span></a>
+  <nav>
+    <a href="#explore">Explore</a>
+    <a href="#favorites">Favorites</a>
+    <a href="#submit">Submit a tool</a>
+  </nav>
+  <button class="header-btn" onclick="openSubmit()">+ Add Tool</button>
+</header>
+
+<section class="hero">
+  <div class="tag">✦ THE AI TOOL DIRECTORY</div>
+  <h1>Discover the best<br><span>AI tools.</span></h1>
+  <p>Find the perfect AI tools to boost your creativity, productivity and workflow. Everything you need, all in one place.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Search AI tools..." oninput="renderTools()">
+    <button class="primary" onclick="renderTools()">Search</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="toolCount">0</strong><small>AI tools</small></div>
+    <div class="stat"><strong>6</strong><small>Categories</small></div>
+    <div class="stat"><strong>∞</strong><small>Possibilities</small></div>
+  </div>
+</section>
+
+<main>
+  <section id="explore">
+    <div class="section-head">
+      <div>
+        <h2>Explore AI tools</h2>
+        <p>Discover tools that make your work easier.</p>
+      </div>
+    </div>
+    <div class="categories" id="categories"></div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <section id="favorites" style="margin-top:85px">
+    <div class="section-head">
+      <div>
+        <h2>Your favorites ♡</h2>
+        <p>Tools you have saved.</p>
+      </div>
+    </div>
+    <div class="grid" id="favoriteGrid">
+      <div class="empty">You haven't saved any tools yet.</div>
+    </div>
+  </section>
+
+  <section class="submit-section" id="submit">
+    <h2>Know an amazing AI tool?</h2>
+    <p>Share it with the community and help others discover something great.</p>
+    <button class="primary" onclick="openSubmit()">Submit your tool →</button>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#">AI<span>VAULT</span></a>
+  <span>Discover. Create. Innovate.</span>
+  <span>© 2026 AI Vault. All rights reserved.</span>
+</footer>
+
+<div class="modal" id="submitModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>Submit an AI tool</h2>
+    <form id="submitForm">
+      <label>Tool name</label>
+      <input id="newName" required maxlength="45" placeholder="Example: My AI Tool">
+      <label>Website URL</label>
+      <input id="newUrl" type="url" required placeholder="https://example.com">
+      <label>Description</label>
+      <textarea id="newDescription" required maxlength="180" placeholder="What does this tool do?"></textarea>
+      <label>Category</label>
+      <select id="newCategory">
+        <option>Chatbots</option>
+        <option>Image Generation</option>
+        <option>Video</option>
+        <option>Coding</option>
+        <option>Writing</option>
+        <option>Productivity</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="primary">Submit tool</button>
+      </div>
+    </form>
+    <p class="notice">Submissions are saved only in this browser in this demo version. They are not automatically published for other visitors.</p>
+  </div>
+</div>
+
+<script>
+const categories = [
+  "All","Chatbots","Image Generation","Video","Coding","Writing","Productivity"
+];
+
+let tools = [
+  {name:"ChatGPT",image:"images/chatgpt.png",price:"Free / Paid",description:"An AI assistant for writing, learning, brainstorming and everyday tasks.",url:"https://chatgpt.com"},
+  {name:"Gemini",category:"Chatbots",price:"Free / Paid",description:"Google's AI assistant for questions, research and creative tasks.",url:"https://gemini.google.com"},
+  {name:"Leonardo AI",image:"images/leonardo.jpeg",category:"Image Generation",price:"Free / Paid",description:"Generate images and creative assets with AI.",url:"https://leonardo.ai"},
+  {name:"Ideogram",image:"images/Ideogram.jpeg",category:"Image Generation",price:"Free / Paid",description:"Create images, illustrations and designs with AI.",url:"https://ideogram.ai"},
+  {name:"Runway",image:"images/runway.jpeg",category:"Video",price:"Free / Paid",description:"Explore AI-powered video creation and editing.",url:"https://runwayml.com"},
+  {name:"Pika",image:"images/pika.jpeg",category:"Video",price:"Free / Paid",description:"Create and experiment with AI-generated videos.",url:"https://pika.art"},
+  {name:"GitHub Copilot",image:"https://cdn.simpleicons.org/githubcopilot/FFFFFF",category:"Coding",price:"Free / Paid",description:"An AI coding assistant that helps developers write code.",url:"https://github.com/features/copilot"},
+  {name:"Cursor",image:"https://cdn.simpleicons.org/cursor/FFFFFF",category:"Coding",price:"Free / Paid",description:"An AI-powered code editor for software development.",url:"https://cursor.com"},
+  {name:"Grammarly",image:"https://cdn.simpleicons.org/grammarly/15C39A",category:"Writing",price:"Free / Paid",description:"Improve writing clarity, grammar and communication.",url:"https://www.grammarly.com"},
+  {name:"Notion AI",image:"https://cdn.simpleicons.org/notion/FFFFFF",category:"Productivity",price:"Paid",description:"AI features for notes, documents and organization.",url:"https://www.notion.com/product/ai"}
+];
+let selectedCategory = "All";
+let favorites = JSON.parse(localStorage.getItem("aiVaultFavorites") || "[]");
+
+function safeUrl(url){
+  try{
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.href : null;
+  }catch{return null}
+}
+
+function saveTools(){
+  localStorage.setItem("aiVaultTools",JSON.stringify(tools));
+}
+
+try{
+  const saved = JSON.parse(localStorage.getItem("aiVaultTools") || "[]");
+  if(Array.isArray(saved)) tools = tools.concat(saved);
+}catch{}
+
+
+function renderCategories() {
+    const container = document.getElementById("categories");
+
+    container.innerHTML = categories.map(category => `
+        <button
+            class="category ${category === selectedCategory ? "active" : ""}"
+            onclick="selectCategory('${category}')">
+            ${category === "All" ? "🌐 " : ""}
+            ${category === "Chatbots" ? "🤖 " : ""}
+            ${category === "Image Generation" ? "🎨 " : ""}
+            ${category === "Video" ? "🎬 " : ""}
+            ${category === "Coding" ? "💻 " : ""}
+            ${category === "Writing" ? "✍️ " : ""}
+            ${category === "Productivity" ? "⚡ " : ""}
+            ${category}
+        </button>
+    `).join("");
+}
+
+
+
+function selectCategory(category) {
+    selectedCategory = category;
+
+    renderCategories();
+    renderTools();
+
+    document.getElementById("explore").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+function card(tool, index) {
+    const favorite = favorites.includes(tool.name);
+
+    return `
+    <article class="tool-card">
+        <div class="card-top">
+            <div class="tool-icon">
+    ${tool.image ? `<img src="${escapeHTML(tool.image)}" alt="${escapeHTML(tool.name)}">` : escapeHTML(tool.icon || "✨")}
+</div>
+
+            <button
+                class="favorite ${favorite ? "selected" : ""}"
+                onclick='toggleFavorite(${JSON.stringify(tool.name)})'
+                aria-label="Toggle favorite">
+                ${favorite ? "♥" : "♡"}
+            </button>
+        </div>
+
+        <h3>${escapeHTML(tool.name)}</h3>
+        <p>${escapeHTML(tool.description)}</p>
+
+        <div class="card-bottom">
+            <span class="pill">${escapeHTML(tool.category)}</span>
+            <span class="price">${escapeHTML(tool.price || "See website")}</span>
+        </div>
+
+        <div class="card-bottom">
+            <span class="price">AI tool</span>
+            <button class="visit" onclick="visitTool(${index})">
+                Visit Website ↗
+            </button>
+        </div>
+    </article>`;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function renderTools(){
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  const filtered = tools.map((tool,index)=>({...tool,_index:index})).filter(tool=>{
+    const matchesCategory = selectedCategory==="All" || tool.category===selectedCategory;
+    const matchesSearch = (tool.name+" "+tool.description+" "+tool.category).toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+  document.getElementById("toolCount").textContent=tools.length;
+  document.getElementById("toolGrid").innerHTML=filtered.length
+    ? filtered.map(t=>card(t,t._index)).join("")
+    : '<div class="empty">No tools found. Try another search.</div>';
+  renderFavorites();
+}
+
+function renderFavorites() {
+    const favoriteTools = tools
+        .map((tool, index) => ({ ...tool, _index: index }))
+        .filter(tool => favorites.includes(tool.name));
+
+    const favoriteGrid = document.getElementById("favoriteGrid");
+
+    favoriteGrid.innerHTML = favoriteTools.length
+        ? favoriteTools.map(tool => card(tool, tool._index)).join("")
+        : '<div class="empty">You haven\'t saved any tools yet.</div>';
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter(fav => fav !== id);
+    } else {
+        favorites.push(id);
+    }
+
+    localStorage.setItem("aiVaultFavorites", JSON.stringify(favorites));
+
+    renderTools();
+    renderFavorites();
+}
+
+function visitTool(index){
+  const url=safeUrl(tools[index]?.url || "");
+  if(url) window.open(url,"_blank","noopener,noreferrer");
+  else alert("This website address is not valid.");
+}
+
+function openSubmit(){
+  document.getElementById("submitModal").classList.add("show");
+}
+function closeModal(){
+  document.getElementById("submitModal").classList.remove("show");
+}
+
+document.getElementById("submitForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  const name=document.getElementById("newName").value.trim();
+  const url=safeUrl(document.getElementById("newUrl").value.trim());
+  const description=document.getElementById("newDescription").value.trim();
+  const category=document.getElementById("newCategory").value;
+
+  if(!url){alert("Please enter a valid HTTPS website URL.");return}
+  if(tools.some(t=>t.name.toLowerCase()===name.toLowerCase())){
+    alert("This tool already exists.");return;
+  }
+
+  tools.push({name,icon:"✨",category,price:"See website",description,url});
+  saveTools();
+  this.reset();
+  closeModal();
+  selectedCategory="All";
+  renderCategories();
+  renderTools();
+  alert("Tool added to your local directory!");
+});
+
+renderCategories();
+renderTools();
+</script>
+
+
+
+<canvas id="stars"></canvas>
+
+<style>
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+</style>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  stars = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 1.8 + 0.4,
+    speed: Math.random() * 0.25 + 0.05,
+    opacity: Math.random() * 0.7 + 0.3
+  }));
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(star => {
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${star.opacity})`;
+    ctx.fill();
+
+    star.y -= star.speed;
+    star.x += star.speed * 0.25;
+
+    if (star.y < 0) {
+      star.y = canvas.height;
+      star.x = Math.random() * canvas.width;
+    }
+
+    if (star.x > canvas.width) {
+      star.x = 0;
+    }
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+animate();
+</script>
+
+
+
+</body>
+</html>
